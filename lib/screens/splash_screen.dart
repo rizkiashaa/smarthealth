@@ -36,7 +36,7 @@ class _SplashScreenState extends State<SplashScreen> {
           gradient: LinearGradient(
             begin: Alignment.topCenter,
             end: Alignment.bottomCenter,
-            colors: [Color(0xFF1F8A70), Color(0xFF75C9B3)],
+            colors: [Color(0xFFF1F8E9), Color(0xFF75C9B3)],
           ),
         ),
         child: Center(
@@ -57,7 +57,7 @@ class _SplashScreenState extends State<SplashScreen> {
               const Text(
                 'SmartHealth',
                 style: TextStyle(
-                  color: Colors.white,
+                  color: Color(0xFF0E3B28),
                   fontSize: 32,
                   fontWeight: FontWeight.bold,
                   letterSpacing: 1.2,

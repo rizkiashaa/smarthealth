@@ -148,75 +148,189 @@ class _FormDokterScreenState extends State<FormDokterScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final inputBorder = OutlineInputBorder(
+      borderRadius: BorderRadius.circular(18),
+      borderSide: const BorderSide(color: Color(0xFFE4ECEA)),
+    );
+
     return Scaffold(
+      backgroundColor: const Color(0xFFF5F9F8),
       appBar: AppBar(
         title: Text(
           _isEdit ? 'Edit Dokter' : 'Tambah Dokter',
+          style: const TextStyle(fontWeight: FontWeight.w700),
         ),
+        backgroundColor: const Color(0xFF1F8A70),
+        foregroundColor: Colors.white,
+        elevation: 0,
       ),
-
-      body: Padding(
-        padding: const EdgeInsets.all(16),
+      body: SafeArea(
         child: Form(
           key: _formKey,
           child: ListView(
+            padding: const EdgeInsets.all(18),
             children: [
-              // =========================================================
-              // PREVIEW GAMBAR
-              // =========================================================
-              GestureDetector(
-                onTap: _pilihGambar,
-                child: Container(
-                  height: 180,
-                  width: double.infinity,
-                  decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(12),
-                    color: Colors.grey[200],
+              Container(
+                padding: const EdgeInsets.all(18),
+                decoration: BoxDecoration(
+                  gradient: const LinearGradient(
+                    colors: [Color(0xFF1F8A70), Color(0xFF2EB59F)],
+                    begin: Alignment.topLeft,
+                    end: Alignment.bottomRight,
                   ),
-                  child: _gambarBaruBytes != null
-                      ? ClipRRect(
-                          borderRadius: BorderRadius.circular(12),
-                          child: Image.memory(
-                            _gambarBaruBytes!,
-                            fit: BoxFit.cover,
-                          ),
-                        )
-                      : (_isEdit && widget.dokter!.gambar != null)
-                          ? ClipRRect(
-                              borderRadius: BorderRadius.circular(12),
-                              child: Image.network(
-                                widget.dokter!.gambar!,
-                                fit: BoxFit.cover,
-                              ),
-                            )
-                          : const Center(
-                              child: Column(
-                                mainAxisSize: MainAxisSize.min,
-                                children: [
-                                  Icon(
-                                    Icons.add_a_photo,
-                                    size: 40,
-                                  ),
-                                  SizedBox(height: 8),
-                                  Text(
-                                    'Ketuk Untuk Pilih Gambar',
-                                  ),
-                                ],
-                              ),
+                  borderRadius: BorderRadius.circular(24),
+                  boxShadow: [
+                    BoxShadow(
+                      color: const Color(0xFF1F8A70).withOpacity(0.25),
+                      blurRadius: 18,
+                      offset: const Offset(0, 10),
+                    ),
+                  ],
+                ),
+                child: Row(
+                  children: [
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          const Text(
+                            'Form Data Dokter',
+                            style: TextStyle(
+                              color: Colors.white70,
+                              fontSize: 13,
+                              fontWeight: FontWeight.w600,
                             ),
+                          ),
+                          const SizedBox(height: 8),
+                          Text(
+                            _isEdit ? 'Perbarui profil dokter' : 'Tambahkan dokter baru',
+                            style: const TextStyle(
+                              color: Colors.white,
+                              fontSize: 22,
+                              fontWeight: FontWeight.w700,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                    Container(
+                      width: 54,
+                      height: 54,
+                      decoration: BoxDecoration(
+                        color: Colors.white.withOpacity(0.14),
+                        borderRadius: BorderRadius.circular(18),
+                      ),
+                      child: const Icon(
+                        Icons.medical_services_rounded,
+                        color: Colors.white,
+                        size: 28,
+                      ),
+                    ),
+                  ],
                 ),
               ),
 
               const SizedBox(height: 20),
 
-              // =========================================================
-              // NAMA
-              // =========================================================
+              const Text(
+                'Foto dokter',
+                style: TextStyle(
+                  fontSize: 15,
+                  fontWeight: FontWeight.w700,
+                  color: Color(0xFF1F2D2A),
+                ),
+              ),
+              const SizedBox(height: 10),
+              GestureDetector(
+                onTap: _pilihGambar,
+                child: Container(
+                  height: 200,
+                  width: double.infinity,
+                  decoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(22),
+                    border: Border.all(
+                      color: const Color(0xFFD8EAE7),
+                      width: 1.5,
+                    ),
+                    color: Colors.white,
+                    boxShadow: [
+                      BoxShadow(
+                        color: Colors.black.withOpacity(0.03),
+                        blurRadius: 8,
+                        offset: const Offset(0, 4),
+                      ),
+                    ],
+                  ),
+                  child: ClipRRect(
+                    borderRadius: BorderRadius.circular(22),
+                    child: _gambarBaruBytes != null
+                        ? Image.memory(
+                            _gambarBaruBytes!,
+                            fit: BoxFit.cover,
+                          )
+                        : (_isEdit && widget.dokter!.gambar != null)
+                            ? Image.network(
+                                widget.dokter!.gambar!,
+                                fit: BoxFit.cover,
+                              )
+                            : Container(
+                                color: const Color(0xFFEAF7F4),
+                                child: const Center(
+                                  child: Column(
+                                    mainAxisSize: MainAxisSize.min,
+                                    children: [
+                                      Icon(
+                                        Icons.add_a_photo_rounded,
+                                        size: 42,
+                                        color: Color(0xFF1F8A70),
+                                      ),
+                                      SizedBox(height: 10),
+                                      Text(
+                                        'Ketuk untuk pilih foto',
+                                        style: TextStyle(
+                                          color: Color(0xFF1F8A70),
+                                          fontWeight: FontWeight.w600,
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                                ),
+                              ),
+                  ),
+                ),
+              ),
+
+              const SizedBox(height: 22),
+
+              const Text(
+                'Informasi pribadi',
+                style: TextStyle(
+                  fontSize: 15,
+                  fontWeight: FontWeight.w700,
+                  color: Color(0xFF1F2D2A),
+                ),
+              ),
+              const SizedBox(height: 12),
+
               TextFormField(
                 controller: _namaController,
-                decoration: const InputDecoration(
-                  labelText: 'Nama',
-                  border: OutlineInputBorder(),
+                decoration: InputDecoration(
+                  labelText: 'Nama lengkap',
+                  hintText: 'Masukkan nama dokter',
+                  filled: true,
+                  fillColor: Colors.white,
+                  prefixIcon: const Icon(Icons.person_outline_rounded, color: Color(0xFF1F8A70)),
+                  border: inputBorder,
+                  enabledBorder: inputBorder,
+                  focusedBorder: inputBorder.copyWith(
+                    borderSide: const BorderSide(color: Color(0xFF1F8A70), width: 1.5),
+                  ),
+                  errorBorder: inputBorder.copyWith(
+                    borderSide: const BorderSide(color: Colors.red, width: 1.2),
+                  ),
+                  focusedErrorBorder: inputBorder.copyWith(
+                    borderSide: const BorderSide(color: Colors.red, width: 1.5),
+                  ),
                 ),
                 validator: (value) {
                   if (value == null || value.isEmpty) {
@@ -227,17 +341,29 @@ class _FormDokterScreenState extends State<FormDokterScreen> {
                 },
               ),
 
-              const SizedBox(height: 12),
+              const SizedBox(height: 16),
 
-              // =========================================================
-              // ALAMAT
-              // =========================================================
               TextFormField(
                 controller: _alamatController,
                 maxLines: 3,
-                decoration: const InputDecoration(
+                decoration: InputDecoration(
                   labelText: 'Alamat',
-                  border: OutlineInputBorder(),
+                  hintText: 'Masukkan alamat lengkap',
+                  filled: true,
+                  fillColor: Colors.white,
+                  alignLabelWithHint: true,
+                  prefixIcon: const Icon(Icons.location_on_outlined, color: Color(0xFF1F8A70)),
+                  border: inputBorder,
+                  enabledBorder: inputBorder,
+                  focusedBorder: inputBorder.copyWith(
+                    borderSide: const BorderSide(color: Color(0xFF1F8A70), width: 1.5),
+                  ),
+                  errorBorder: inputBorder.copyWith(
+                    borderSide: const BorderSide(color: Colors.red, width: 1.2),
+                  ),
+                  focusedErrorBorder: inputBorder.copyWith(
+                    borderSide: const BorderSide(color: Colors.red, width: 1.5),
+                  ),
                 ),
                 validator: (value) {
                   if (value == null || value.isEmpty) {
@@ -250,15 +376,26 @@ class _FormDokterScreenState extends State<FormDokterScreen> {
 
               const SizedBox(height: 16),
 
-              // =========================================================
-              // NO TELEPON
-              // =========================================================
               TextFormField(
                 controller: _noTelpController,
                 keyboardType: TextInputType.phone,
-                decoration: const InputDecoration(
+                decoration: InputDecoration(
                   labelText: 'No. Telepon',
-                  border: OutlineInputBorder(),
+                  hintText: 'Masukkan nomor telepon',
+                  filled: true,
+                  fillColor: Colors.white,
+                  prefixIcon: const Icon(Icons.phone_outlined, color: Color(0xFF1F8A70)),
+                  border: inputBorder,
+                  enabledBorder: inputBorder,
+                  focusedBorder: inputBorder.copyWith(
+                    borderSide: const BorderSide(color: Color(0xFF1F8A70), width: 1.5),
+                  ),
+                  errorBorder: inputBorder.copyWith(
+                    borderSide: const BorderSide(color: Colors.red, width: 1.2),
+                  ),
+                  focusedErrorBorder: inputBorder.copyWith(
+                    borderSide: const BorderSide(color: Colors.red, width: 1.5),
+                  ),
                 ),
                 validator: (value) {
                   if (value == null || value.isEmpty) {
@@ -271,25 +408,36 @@ class _FormDokterScreenState extends State<FormDokterScreen> {
 
               const SizedBox(height: 16),
 
-              // =========================================================
-              // DROPDOWN SPESIALISASI
-              // =========================================================
               _isLoadingSpesialisasi
                   ? const Center(
-                      child: CircularProgressIndicator(),
+                      child: Padding(
+                        padding: EdgeInsets.symmetric(vertical: 16),
+                        child: CircularProgressIndicator(),
+                      ),
                     )
                   : DropdownButtonFormField<String>(
                       value: _spesialisasiIdTerpilih,
-                      decoration: const InputDecoration(
+                      decoration: InputDecoration(
                         labelText: 'Spesialisasi',
-                        border: OutlineInputBorder(),
+                        filled: true,
+                        fillColor: Colors.white,
+                        prefixIcon: const Icon(Icons.medical_information_outlined, color: Color(0xFF1F8A70)),
+                        border: inputBorder,
+                        enabledBorder: inputBorder,
+                        focusedBorder: inputBorder.copyWith(
+                          borderSide: const BorderSide(color: Color(0xFF1F8A70), width: 1.5),
+                        ),
+                        errorBorder: inputBorder.copyWith(
+                          borderSide: const BorderSide(color: Colors.red, width: 1.2),
+                        ),
+                        focusedErrorBorder: inputBorder.copyWith(
+                          borderSide: const BorderSide(color: Colors.red, width: 1.5),
+                        ),
                       ),
                       items: _daftarSpesialisasi.map((spesialisasi) {
                         return DropdownMenuItem<String>(
                           value: spesialisasi.id,
-                          child: Text(
-                            spesialisasi.namaSpesialisasi,
-                          ),
+                          child: Text(spesialisasi.namaSpesialisasi),
                         );
                       }).toList(),
                       onChanged: (value) {
@@ -306,28 +454,36 @@ class _FormDokterScreenState extends State<FormDokterScreen> {
                       },
                     ),
 
-              const SizedBox(height: 24),
+              const SizedBox(height: 28),
 
-              // =========================================================
-              // TOMBOL SIMPAN
-              // =========================================================
               SizedBox(
                 width: double.infinity,
-                height: 50,
+                height: 54,
                 child: ElevatedButton(
                   onPressed: _isLoading ? null : _simpan,
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: const Color(0xFF1F8A70),
+                    foregroundColor: Colors.white,
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(16),
+                    ),
+                    elevation: 0,
+                  ),
                   child: _isLoading
                       ? const SizedBox(
-                          width: 24,
-                          height: 24,
+                          width: 22,
+                          height: 22,
                           child: CircularProgressIndicator(
-                            strokeWidth: 2,
+                            strokeWidth: 2.5,
+                            color: Colors.white,
                           ),
                         )
                       : Text(
-                          _isEdit
-                              ? 'Simpan Perubahan'
-                              : 'Simpan',
+                          _isEdit ? 'Simpan Perubahan' : 'Simpan Dokter',
+                          style: const TextStyle(
+                            fontSize: 16,
+                            fontWeight: FontWeight.w700,
+                          ),
                         ),
                 ),
               ),

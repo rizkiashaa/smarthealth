@@ -75,7 +75,7 @@ class _ScanQrScreenState extends State<ScanQrScreen> {
       builder: (context) {
         return Dialog(
           shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(16),
+            borderRadius: BorderRadius.circular(24),
           ),
           child: Padding(
             padding: const EdgeInsets.all(28),
@@ -83,14 +83,17 @@ class _ScanQrScreenState extends State<ScanQrScreen> {
               mainAxisSize: MainAxisSize.min,
               children: const [
                 CircularProgressIndicator(
-                  color: Color(0xFF2E5FA3),
+                  color: Color(0xFF1F8A70),
+                  strokeWidth: 3,
                 ),
-                SizedBox(height: 16),
+                SizedBox(height: 18),
                 Text(
                   'Mengambil data dari Supabase...',
+                  textAlign: TextAlign.center,
                   style: TextStyle(
-                    fontSize: 13,
-                    color: Colors.black54,
+                    fontSize: 14,
+                    color: Color(0xFF46615E),
+                    fontWeight: FontWeight.w600,
                   ),
                 ),
               ],
@@ -108,20 +111,19 @@ class _ScanQrScreenState extends State<ScanQrScreen> {
       builder: (dialogContext) {
         return Dialog(
           shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(20),
+            borderRadius: BorderRadius.circular(26),
           ),
           insetPadding: const EdgeInsets.all(24),
           child: SizedBox(
-            width: 320,
+            width: 330,
             child: SingleChildScrollView(
               child: Column(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  // Header
                   Container(
                     width: double.infinity,
                     padding: const EdgeInsets.symmetric(
-                      vertical: 28,
+                      vertical: 26,
                       horizontal: 20,
                     ),
                     decoration: const BoxDecoration(
@@ -129,20 +131,19 @@ class _ScanQrScreenState extends State<ScanQrScreen> {
                         begin: Alignment.topLeft,
                         end: Alignment.bottomRight,
                         colors: [
-                          Color(0xFF4A90D9),
-                          Color(0xFF2E5FA3),
+                          Color(0xFF1F8A70),
+                          Color(0xFF2EB59F),
                         ],
                       ),
                       borderRadius: BorderRadius.vertical(
-                        top: Radius.circular(20),
+                        top: Radius.circular(26),
                       ),
                     ),
                     child: Column(
                       children: [
-                        // Foto dokter
                         Container(
-                          width: 90,
-                          height: 90,
+                          width: 92,
+                          height: 92,
                           decoration: BoxDecoration(
                             shape: BoxShape.circle,
                             border: Border.all(
@@ -151,66 +152,58 @@ class _ScanQrScreenState extends State<ScanQrScreen> {
                             ),
                             boxShadow: [
                               BoxShadow(
-                                color: Colors.black.withValues(alpha: 0.25),
-                                blurRadius: 10,
+                                color: Colors.black.withOpacity(0.22),
+                                blurRadius: 12,
                               ),
                             ],
                           ),
                           child: ClipOval(
-                            child: dokter.gambar != null &&
-                                    dokter.gambar!.isNotEmpty
+                            child: dokter.gambar != null && dokter.gambar!.isNotEmpty
                                 ? Image.network(
                                     dokter.gambar!,
                                     fit: BoxFit.cover,
-                                    errorBuilder:
-                                        (context, error, stackTrace) {
+                                    errorBuilder: (context, error, stackTrace) {
                                       return _fotoKosong();
                                     },
                                   )
                                 : _fotoKosong(),
                           ),
                         ),
-
                         const SizedBox(height: 14),
-
-                        // Nama
                         Text(
                           dokter.nama,
                           textAlign: TextAlign.center,
                           style: const TextStyle(
                             color: Colors.white,
-                            fontSize: 20,
-                            fontWeight: FontWeight.bold,
+                            fontSize: 22,
+                            fontWeight: FontWeight.w700,
                           ),
                         ),
-
-                        const SizedBox(height: 4),
-
-                        // Status
+                        const SizedBox(height: 8),
                         Container(
                           padding: const EdgeInsets.symmetric(
-                            horizontal: 10,
-                            vertical: 3,
+                            horizontal: 12,
+                            vertical: 5,
                           ),
                           decoration: BoxDecoration(
-                            color: Colors.white.withValues(alpha: 0.2),
+                            color: Colors.white.withOpacity(0.15),
                             borderRadius: BorderRadius.circular(20),
                           ),
-                          child: Row(
+                          child: const Row(
                             mainAxisSize: MainAxisSize.min,
                             children: [
-                              const Icon(
-                                Icons.verified,
+                              Icon(
+                                Icons.verified_rounded,
                                 color: Colors.white,
                                 size: 14,
                               ),
-                              const SizedBox(width: 4),
+                              SizedBox(width: 6),
                               Text(
                                 'Data Terverifikasi',
                                 style: TextStyle(
-                                  color:
-                                      Colors.white.withValues(alpha: 0.9),
+                                  color: Colors.white,
                                   fontSize: 11,
+                                  fontWeight: FontWeight.w600,
                                 ),
                               ),
                             ],
@@ -220,51 +213,22 @@ class _ScanQrScreenState extends State<ScanQrScreen> {
                     ),
                   ),
 
-                  // Detail dokter
                   Padding(
-                    padding: const EdgeInsets.fromLTRB(
-                      20,
-                      20,
-                      20,
-                      8,
-                    ),
+                    padding: const EdgeInsets.fromLTRB(20, 18, 20, 8),
                     child: Column(
                       children: [
-                        _baris(
-                          Icons.home_rounded,
-                          'Alamat',
-                          dokter.alamat,
-                        ),
-                        const Divider(height: 20),
-                        _baris(
-                          Icons.call_rounded,
-                          'No. Telepon',
-                          dokter.noTelp,
-                        ),
-                        const Divider(height: 20),
-                        _baris(
-                          Icons.location_on_rounded,
-                          'Lokasi',
-                          dokter.spesialisasi?.namaSpesialisasi ?? '-',
-                        ),
-                        const Divider(height: 20),
-                        _baris(
-                          Icons.local_hospital_rounded,
-                          'Spesialisasi',
-                          dokter.spesialisasi?.namaSpesialisasi ?? '-',
-                        ),
+                        _baris(Icons.home_rounded, 'Alamat', dokter.alamat),
+                        const Divider(height: 20, color: Color(0xFFE7EFEE)),
+                        _baris(Icons.call_rounded, 'No. Telepon', dokter.noTelp),
+                        const Divider(height: 20, color: Color(0xFFE7EFEE)),
+                        _baris(Icons.local_hospital_rounded, 'Spesialisasi',
+                            dokter.spesialisasi?.namaSpesialisasi ?? '-'),
                       ],
                     ),
                   ),
 
-                  // Tombol
                   Padding(
-                    padding: const EdgeInsets.fromLTRB(
-                      20,
-                      8,
-                      20,
-                      20,
-                    ),
+                    padding: const EdgeInsets.fromLTRB(20, 8, 20, 20),
                     child: Row(
                       children: [
                         Expanded(
@@ -278,10 +242,15 @@ class _ScanQrScreenState extends State<ScanQrScreen> {
 
                               _controller.start();
                             },
-                            icon: const Icon(
-                              Icons.qr_code_scanner,
-                              size: 18,
+                            style: OutlinedButton.styleFrom(
+                              foregroundColor: const Color(0xFF1F8A70),
+                              side: const BorderSide(color: Color(0xFF1F8A70), width: 1.4),
+                              shape: RoundedRectangleBorder(
+                                borderRadius: BorderRadius.circular(14),
+                              ),
+                              padding: const EdgeInsets.symmetric(vertical: 12),
                             ),
+                            icon: const Icon(Icons.qr_code_scanner_rounded, size: 18),
                             label: const Text('Scan Lagi'),
                           ),
                         ),
@@ -291,10 +260,15 @@ class _ScanQrScreenState extends State<ScanQrScreen> {
                             onPressed: () {
                               Navigator.pop(dialogContext);
                             },
-                            icon: const Icon(
-                              Icons.check,
-                              size: 18,
+                            style: FilledButton.styleFrom(
+                              backgroundColor: const Color(0xFF1F8A70),
+                              foregroundColor: Colors.white,
+                              shape: RoundedRectangleBorder(
+                                borderRadius: BorderRadius.circular(14),
+                              ),
+                              padding: const EdgeInsets.symmetric(vertical: 12),
                             ),
+                            icon: const Icon(Icons.check_rounded, size: 18),
                             label: const Text('Selesai'),
                           ),
                         ),
@@ -327,10 +301,18 @@ class _ScanQrScreenState extends State<ScanQrScreen> {
       barrierDismissible: false,
       builder: (ctx) {
         return AlertDialog(
-          title: const Text('Data Tidak Ditemukan'),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(22),
+          ),
+          title: const Row(
+            children: [
+              Icon(Icons.search_off_rounded, color: Color(0xFF1F8A70)),
+              SizedBox(width: 8),
+              Expanded(child: Text('Data Tidak Ditemukan')),
+            ],
+          ),
           content: const Text(
-            'ID pada QR ini valid, tetapi datanya sudah tidak ada '
-            'di Supabase (mungkin sudah dihapus).',
+            'ID pada QR ini valid, tetapi datanya sudah tidak ada di Supabase (mungkin sudah dihapus).',
           ),
           actions: [
             _tombolScanLagi(ctx),
@@ -346,10 +328,18 @@ class _ScanQrScreenState extends State<ScanQrScreen> {
       barrierDismissible: false,
       builder: (ctx) {
         return AlertDialog(
-          title: const Text('QR Tidak Dikenali'),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(22),
+          ),
+          title: const Row(
+            children: [
+              Icon(Icons.warning_amber_rounded, color: Color(0xFFF0A62A)),
+              SizedBox(width: 8),
+              Expanded(child: Text('QR Tidak Dikenali')),
+            ],
+          ),
           content: Text(
-            'QR ini bukan berasal dari aplikasi Data Warga.\n\n'
-            'Isi mentah:\n$rawValue',
+            'QR ini bukan berasal dari aplikasi Smart Health.\n\nIsi mentah:\n$rawValue',
           ),
           actions: [
             _tombolScanLagi(ctx),
@@ -365,7 +355,16 @@ class _ScanQrScreenState extends State<ScanQrScreen> {
       barrierDismissible: false,
       builder: (ctx) {
         return AlertDialog(
-          title: const Text('Terjadi Kesalahan'),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(22),
+          ),
+          title: const Row(
+            children: [
+              Icon(Icons.error_outline_rounded, color: Colors.red),
+              SizedBox(width: 8),
+              Expanded(child: Text('Terjadi Kesalahan')),
+            ],
+          ),
           content: Text(
             'Gagal mengambil data:\n$pesan',
           ),
@@ -388,6 +387,9 @@ class _ScanQrScreenState extends State<ScanQrScreen> {
 
         _controller.start();
       },
+      style: TextButton.styleFrom(
+        foregroundColor: const Color(0xFF1F8A70),
+      ),
       child: const Text('Scan Lagi'),
     );
   }
@@ -403,13 +405,13 @@ class _ScanQrScreenState extends State<ScanQrScreen> {
         Container(
           padding: const EdgeInsets.all(8),
           decoration: BoxDecoration(
-            color: const Color(0xFF4A90D9).withValues(alpha: 0.1),
-            borderRadius: BorderRadius.circular(10),
+            color: const Color(0xFF1F8A70).withOpacity(0.08),
+            borderRadius: BorderRadius.circular(12),
           ),
           child: Icon(
             icon,
             size: 18,
-            color: const Color(0xFF2E5FA3),
+            color: const Color(0xFF1F8A70),
           ),
         ),
         const SizedBox(width: 12),
@@ -422,15 +424,16 @@ class _ScanQrScreenState extends State<ScanQrScreen> {
                 style: TextStyle(
                   fontSize: 11,
                   color: Colors.grey[600],
+                  fontWeight: FontWeight.w600,
                 ),
               ),
-              const SizedBox(height: 2),
+              const SizedBox(height: 3),
               Text(
                 value,
                 style: const TextStyle(
                   fontSize: 14,
-                  fontWeight: FontWeight.w600,
-                  color: Colors.black87,
+                  fontWeight: FontWeight.w700,
+                  color: Color(0xFF1B2B2A),
                 ),
               ),
             ],
@@ -494,14 +497,25 @@ class _ScanQrScreenState extends State<ScanQrScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      backgroundColor: const Color(0xFF0F172A),
       appBar: AppBar(
         title: const Text('Scan QR Code'),
+        backgroundColor: const Color(0xFF1F8A70),
+        foregroundColor: Colors.white,
+        elevation: 0,
         actions: [
-          IconButton(
-            icon: const Icon(Icons.flash_on),
-            onPressed: () {
-              _controller.toggleTorch();
-            },
+          Container(
+            margin: const EdgeInsets.only(right: 12),
+            decoration: BoxDecoration(
+              color: Colors.white.withOpacity(0.12),
+              borderRadius: BorderRadius.circular(12),
+            ),
+            child: IconButton(
+              icon: const Icon(Icons.flash_on_rounded),
+              onPressed: () {
+                _controller.toggleTorch();
+              },
+            ),
           ),
         ],
       ),
@@ -511,60 +525,89 @@ class _ScanQrScreenState extends State<ScanQrScreen> {
             controller: _controller,
             onDetect: _onDetect,
           ),
-
-          // Kotak scanner
+          Positioned.fill(
+            child: DecoratedBox(
+              decoration: BoxDecoration(
+                color: Colors.black.withOpacity(0.35),
+              ),
+            ),
+          ),
           Center(
-            child: SizedBox(
-              width: 260,
-              height: 260,
+            child: Container(
+              width: 280,
+              height: 280,
+              decoration: BoxDecoration(
+                borderRadius: BorderRadius.circular(28),
+                border: Border.all(
+                  color: Colors.white.withOpacity(0.9),
+                  width: 2,
+                ),
+                boxShadow: [
+                  BoxShadow(
+                    color: Colors.white.withOpacity(0.12),
+                    blurRadius: 14,
+                    spreadRadius: 2,
+                  ),
+                ],
+              ),
               child: Stack(
                 children: [
-                  _sudutBidik(
-                    top: 0,
-                    left: 0,
-                  ),
-                  _sudutBidik(
-                    top: 0,
-                    right: 0,
-                  ),
-                  _sudutBidik(
-                    bottom: 0,
-                    left: 0,
-                  ),
-                  _sudutBidik(
-                    bottom: 0,
-                    right: 0,
-                  ),
+                  _sudutBidik(top: 0, left: 0),
+                  _sudutBidik(top: 0, right: 0),
+                  _sudutBidik(bottom: 0, left: 0),
+                  _sudutBidik(bottom: 0, right: 0),
                 ],
               ),
             ),
           ),
-
-          // Petunjuk
           Positioned(
-            bottom: 40,
+            top: 90,
             left: 0,
             right: 0,
-            child: Column(
-              children: [
-                Container(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 16,
-                    vertical: 8,
-                  ),
-                  decoration: BoxDecoration(
-                    color: Colors.black.withValues(alpha: 0.5),
-                    borderRadius: BorderRadius.circular(30),
-                  ),
-                  child: const Text(
-                    'Arahkan kamera ke QR Code',
-                    style: TextStyle(
-                      color: Colors.white,
-                      fontSize: 14,
-                    ),
+            child: Center(
+              child: Container(
+                padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 10),
+                decoration: BoxDecoration(
+                  color: Colors.black.withOpacity(0.35),
+                  borderRadius: BorderRadius.circular(999),
+                ),
+                child: const Text(
+                  'Arahkan kamera ke QR Code dokter',
+                  style: TextStyle(
+                    color: Colors.white,
+                    fontSize: 14,
+                    fontWeight: FontWeight.w600,
                   ),
                 ),
-              ],
+              ),
+            ),
+          ),
+          Positioned(
+            bottom: 34,
+            left: 24,
+            right: 24,
+            child: Container(
+              padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 14),
+              decoration: BoxDecoration(
+                color: Colors.white.withOpacity(0.1),
+                border: Border.all(color: Colors.white.withOpacity(0.2)),
+                borderRadius: BorderRadius.circular(18),
+              ),
+              child: const Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  Icon(Icons.center_focus_strong_rounded, color: Colors.white, size: 18),
+                  SizedBox(width: 8),
+                  Text(
+                    'Pastikan QR berada dalam bingkai',
+                    style: TextStyle(
+                      color: Colors.white,
+                      fontSize: 13,
+                      fontWeight: FontWeight.w600,
+                    ),
+                  ),
+                ],
+              ),
             ),
           ),
         ],
